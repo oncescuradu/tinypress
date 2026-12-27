@@ -1,0 +1,58 @@
+/* Keep the decoration on the first line, including when a title wraps. */
+:is(.site-branding a.logo:not(:has(img)), .posts article > h2, .single-post header.title > h1) {
+  position: relative;
+  --frost: color-mix(in srgb, currentColor 32%, #accde2);
+}
+
+:is(.site-branding a.logo:not(:has(img)), .posts article > h2, .single-post header.title > h1)::before,
+:is(.site-branding a.logo:not(:has(img)), .posts article > h2, .single-post header.title > h1)::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: .06em;
+  pointer-events: none;
+  user-select: none;
+  color: var(--frost);
+}
+
+/* Shallow, broken drifts along the cap height. */
+:is(.site-branding a.logo:not(:has(img)), .posts article > h2, .single-post header.title > h1)::before {
+  top: calc(.5lh - .51em);
+  width: min(100%, 4.3em);
+  height: .14em;
+  opacity: .8;
+  background:
+    radial-gradient(ellipse 10% 82% at 10% 100%, currentColor 85%, transparent),
+    radial-gradient(ellipse 7% 55% at 23% 100%, currentColor 80%, transparent),
+    radial-gradient(ellipse 5% 45% at 47% 100%, currentColor 80%, transparent),
+    radial-gradient(ellipse 9% 76% at 77% 100%, currentColor 86%, transparent),
+    radial-gradient(ellipse 6% 45% at 89% 100%, currentColor 80%, transparent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(.site-branding a.logo:not(:has(img)), .posts article > h2, .single-post header.title > h1)::after {
+    top: calc(.5lh - .92em);
+    width: min(94%, 9em);
+    height: .7em;
+    background:
+      radial-gradient(circle at 2% 55%, currentColor 1.3px, transparent 2px),
+      radial-gradient(circle at 14% 12%, currentColor 1px, transparent 1.6px),
+      radial-gradient(circle at 26% 74%, currentColor 1.6px, transparent 2.2px),
+      radial-gradient(circle at 39% 29%, currentColor 1px, transparent 1.7px),
+      radial-gradient(circle at 53% 63%, currentColor 1.2px, transparent 2px),
+      radial-gradient(circle at 67% 13%, currentColor 1.6px, transparent 2.3px),
+      radial-gradient(circle at 82% 80%, currentColor 1px, transparent 1.7px),
+      radial-gradient(circle at 94% 36%, currentColor 1.3px, transparent 2px);
+    animation: tiny-snowfall 5s linear infinite;
+  }
+  .posts:nth-child(even) article > h2::after,
+  .posts article:nth-child(even) > h2::after { animation-delay: -2.4s; }
+  .site-branding a.logo::after { animation-duration: 6s; }
+}
+
+@keyframes tiny-snowfall {
+  0%   { transform: translateY(-.22em); opacity: 0; }
+  32%  { transform: translate(.18em, -.05em); opacity: .78; }
+  70%  { transform: translate(.04em, .16em); opacity: .56; }
+  100% { transform: translate(.12em, .32em); opacity: 0; }
+}
+
